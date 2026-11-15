@@ -1,30 +1,60 @@
----
+<h1 align="center">Board for Hopper</h1>
 
-# Board for Hopper
+<p align="center">
+  <b>Sensor board PCB for the Hopper project of the Space Team Aachen</b>
+</p>
 
-This repository contains the PCB design and associated files for the **Hopper project** by the Space Team Aachen. The design focuses on creating a robust and efficient hardware solution for Hopper's mission.
+<p align="center">
+  <img alt="Altium Designer" src="https://img.shields.io/badge/Altium%20Designer-PCB-A5915F?logo=altiumdesigner&logoColor=white">
+  <img alt="STM32H7" src="https://img.shields.io/badge/MCU-STM32H743-03234B?logo=stmicroelectronics&logoColor=white">
+  <img alt="Bus" src="https://img.shields.io/badge/Bus-CAN-555555">
+</p>
+
+<p align="center">
+  <img src="board_for_hopper.jpg" alt="Board for Hopper" width="600">
+</p>
 
 ## Overview
 
-The Hopper project is a student-led initiative aimed at developing cutting-edge technology for aerospace applications. The **board_for_hopper** repository includes:
+Hopper is a student-led aerospace project of the Space Team Aachen. This repository holds the Altium
+Designer project of its sensor board: schematics, PCB layout, libraries, and manufacturing outputs.
 
-- PCB schematics and layouts
-- Design files compatible with Altium Designer
+## Hardware
 
-## Getting Started
+| Block | Part / sheet |
+|---|---|
+| Microcontroller | STM32H743VIT6 (`STM32H743VIT6.IntLib`) |
+| Motion sensor | BNO055 footprint (`BNO055PCB.PcbLib`) |
+| Communication | CAN transceiver (`CAN_Transceiver.SchDoc`), antenna (`Antenna.SchDoc`) |
+| Connector | Würth WR-USB (`Altium_WR-USB (rev24d).IntLib`) |
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/AleksPopova-rwth/board_for_hopper.git
-   ```
-2. Open the PCB design files in Altium Designer or your preferred PCB design tool.
-3. Refer to the documentation for hardware setup and testing instructions.
+A later state of the same board, downloaded from Altium 365 in November 2026, is in the repository
+[`DCM`](https://github.com/alexpopova366/DCM).
 
+## Repository layout
 
-![board_for_hopper](./board_for_hopper.jpg)
-## Contact
+```
+board_for_hopper/
+├── board_for_hopper.jpg
+└── PCB_SensorBoard/
+    ├── PCB_SensorBoard.PrjPcb                project (open this in Altium Designer)
+    ├── TopSheet.SchDoc                       top-level schematic
+    ├── Antenna.SchDoc, CAN_Transceiver.SchDoc
+    ├── PCB_SensorBoard.PcbDoc                PCB layout
+    ├── PCB_SensorBoard.BomDoc                bill of materials
+    ├── *.PcbLib, *.SchLib, *.IntLib          component libraries
+    ├── Constraints.xml, CAMtastic1.Cam
+    └── Project Outputs for PCB_SensorBoard.zip   manufacturing files
+```
 
-For questions or support, please reach out to **Aleksandra Popova** at [aleksandra.popova@rwth-aachen.de](mailto:aleksandra.popova@rwth-aachen.de).
+## Getting started
 
----
+```bash
+git clone git@github.com:alexpopova366/board_for_hopper.git
+```
 
+Open `PCB_SensorBoard/PCB_SensorBoard.PrjPcb` in Altium Designer.
+
+## Author
+
+**Aleksandra Popova**, RWTH Aachen University, for the Space Team Aachen.
